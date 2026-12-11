@@ -12,3 +12,10 @@ body {
 body a {
   color: $linkColor
 }
+
+.home-portrait {
+  display: block;
+  width: 448px;
+  max-width: 100%;
+  height: auto;
+}
