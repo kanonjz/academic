@@ -27,6 +27,7 @@ body a:hover {
 
 .site-header .site-tagline,
 .home-affiliation,
+.cv-meta,
 .site-footer a {
   color: #5b646e;
 }
@@ -83,4 +84,30 @@ body a:hover {
   font-size: 0.9rem;
   line-height: 1.5;
   text-align: center;
+}
+
+.cv-entry + .cv-entry {
+  margin-top: 1.25rem;
+}
+
+.cv-entry-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.cv-meta {
+  font-size: 0.9rem;
+}
+
+.cv-venues {
+  padding-left: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .cv-period {
+    margin-left: 1rem;
+    white-space: nowrap;
+  }
 }

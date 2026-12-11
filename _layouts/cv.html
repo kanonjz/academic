@@ -2,61 +2,57 @@
 layout: default
 ---
 
+<h1 class="fw-bold mb-2">{{ page.title }}</h1>
+<p class="cv-meta mb-4">Note: Full version is upon request : )</p>
 {{ content }}
 
-<div class="row g-5 mb-5">
-  <div>
-    <!-- <h3 class="fw-bold">CV</h3> -->
-    <!-- <p class="border-bottom pb-3">Note: Full version is upon request : )</p> -->
-    
-    <div class="row g-5 mb-5">
-      <div class="col-md-2">
-        <h4>Education</h4>
-      </div>
-      <div class="col-md-10">
-        {% for section in site.data.cv.education %}
-          <p class="fw-bold">{{ section.title }}</p>
-          <p>{{ section.description }}, {{ section.period}}</p>
-          <p>{{ section.advisor }}</p>
-        {% endfor %}
-      </div>
-    </div>
+{% assign cv_groups = "education|work-experience|service|teaching" | split: "|" %}
+{% for group in cv_groups %}
+  <section class="mb-5">
+    <h2 class="h4 fw-bold border-bottom pb-2 mb-4">
+      {% case group %}
+        {% when "education" %}Education
+        {% when "work-experience" %}Work Experience
+        {% when "service" %}Professional Services
+        {% when "teaching" %}Teaching
+      {% endcase %}
+    </h2>
 
-    <div class="row g-5 mb-5">
-      <div class="col-md-2">
-        <h4>Work Experience</h4>
-      </div>
-      <div class="col-md-10">
-        {% for section in site.data.cv.work-experience %}
-          <p class="fw-bold">{{ section.description }}</p>
-          <p>{{ section.title }}</p>
-          <p>{{ section.location }}; {{ section.period }}</p>
-        {% endfor %}
-      </div>
-    </div>
+    <ul class="list-unstyled mb-0">
+      {% for entry in site.data.cv[group] %}
+        <li class="cv-entry">
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-baseline">
+            <h3 class="cv-entry-title">
+              {% if group == "work-experience" %}
+                {{ entry.description }}
+              {% else %}
+                {{ entry.title }}
+              {% endif %}
+            </h3>
+            {% if entry.period %}
+              <p class="cv-meta cv-period mb-0">{{ entry.period }}</p>
+            {% endif %}
+          </div>
 
-    <div class="row g-5 mb-5">
-      <div class="col-md-2">
-        <h4>Professional Services</h4>
-      </div>
-      <div class="col-md-10">
-        {% for section in site.data.cv.service %}
-          <p class="fw-bold">{{ section.title }}</p>
-          <p>{{ section.venue }}</p>
-        {% endfor %}
-      </div>
-    </div>
-
-    <div class="row g-5 mb-5">
-      <div class="col-md-2">
-        <h4>Teaching</h4>
-      </div>
-      <div class="col-md-10">
-        {% for section in site.data.cv.teaching %}
-          <p class="fw-bold">{{ section.title }}</p>
-          <p>{{ section.venue }}</p>
-        {% endfor %}
-      </div>
-    </div>
-  </div>
-</div>
+          {% case group %}
+            {% when "education" %}
+              <p class="mb-0">{{ entry.description }}</p>
+              {% if entry.advisor and entry.advisor != empty %}
+                <p class="cv-meta mb-0">{{ entry.advisor }}</p>
+              {% endif %}
+            {% when "work-experience" %}
+              <p class="mb-0">{{ entry.title }}</p>
+              <p class="cv-meta mb-0">{{ entry.location }}</p>
+            {% else %}
+              {% assign venues = entry.venue | split: "</br>" %}
+              <ul class="cv-venues mb-0">
+                {% for venue in venues %}
+                  <li>{{ venue | strip }}</li>
+                {% endfor %}
+              </ul>
+          {% endcase %}
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endfor %}
