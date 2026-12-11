@@ -1,7 +1,7 @@
 $backgroundColor: #ffffff;
-$bodyColor: #000000;
+$bodyColor: #131921;
 $bodyFont: -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
-$linkColor: #000000 !important;
+$linkColor: #285173;
 
 body {
   background: $backgroundColor;
@@ -10,7 +10,31 @@ body {
 }
 
 body a {
-  color: $linkColor
+  color: $linkColor;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+body a:hover {
+  color: $linkColor;
+  text-decoration-thickness: 2px;
+}
+
+.site-header a {
+  color: $bodyColor;
+  text-decoration: none;
+}
+
+.site-header .site-tagline,
+.site-footer a {
+  color: #5b646e;
+}
+
+.site-header a:hover,
+.site-header nav a[aria-current="page"],
+.site-footer a:hover {
+  color: $linkColor;
+  text-decoration: underline;
 }
 
 .home-portrait {
