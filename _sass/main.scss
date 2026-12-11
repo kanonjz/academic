@@ -26,6 +26,7 @@ body a:hover {
 }
 
 .site-header .site-tagline,
+.home-affiliation,
 .site-footer a {
   color: #5b646e;
 }
@@ -42,4 +43,30 @@ body a:hover {
   width: 448px;
   max-width: 100%;
   height: auto;
+}
+
+.publication + .publication {
+  margin-top: 1.25rem;
+}
+
+.publication-title {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.publication-meta,
+.publication-resources {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.publication-meta {
+  color: #5b646e;
+}
+
+.publication-resources {
+  margin-top: 0.25rem;
 }

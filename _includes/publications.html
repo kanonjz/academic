@@ -1,70 +1,52 @@
-<div class="row g-5 mb-5">
-  <div>
-    <h3 class="fw-bold border-bottom pb-3">Preprints</h3>
-    {% for item in site.data.publications.preprints %}
-        <p><b>{{ item.name }}</b>
-        <br>
-        {{item.author}}<br>
-        {{item.venue}}<br>
-        <a href="{{ item.url }}">[Paper]</a>
-        {% if item.code and item.code != empty %}
-          <a href="{{ item.code }}">[Code]</a>
-        {% endif %}
-        {% if item.news and item.news != empty %}
-          <a href="{{ item.news }}">[News Coverage]</a>
-        {% endif %}
-        </p>
-    {% endfor %}
-    <br>
-    
-    {% if page.title == "Home" %}
-      {% for item in site.data.publications.featured %}
-        <p><a href="{{ item.url }}">{{ item.name }}</a></p>
-      {% endfor %}
-    {% else %}
-      <h3 class="fw-bold border-bottom pb-3">Conference papers</h3>
-        {% for item in site.data.publications.conference %}
-          <p><b>{{ item.name }}</b>
-          <br>
-          {{item.author}}<br>
-          {{item.venue}}<br>
-          {% if item.url != "" %}  
-            <a href="{{ item.url }}">[Paper]</a>
-          {% endif %}
-          {% if item.slide != "" %}  
-            <a href="{{ item.slide }}">[Slides]</a>
-          {% endif %}
-          {% if item.code and item.code != empty %}  
-            <a href="{{ item.code }}">[Code]</a>
-          {% endif %}
-          {% if item.news and item.news != empty %}  
-            <a href="{{ item.news }}">[News Coverage]</a>
-          {% endif %}
-          </p>
-        {% endfor %}
-        <br>
-      
-      <h3 class="fw-bold border-bottom pb-3">Journal papers</h3>
-        {% for item in site.data.publications.journal %}
-          <p><b>{{ item.name }}</b>
-          <br>
-          {{item.author}}<br>
-          {{item.venue}}<br>
-          {% if item.url != "" %}  
-            <a href="{{ item.url }}">[Paper]</a>
-          {% endif %}
-          {% if item.slide != "" %}  
-            <a href="{{ item.slide }}">[Slides]</a>
-          {% endif %}
-          {% if item.code and item.code != empty %}
-            <a href="{{ item.code }}">[Code]</a>
-          {% endif %}
-          {% if item.news and item.news != empty %}
-            <a href="{{ item.news }}">[News Coverage]</a>
-          {% endif %}
-          </p>
-        {% endfor %}
-    {% endif %}
+<div class="publications mb-5">
+  {% assign publication_groups = "preprints|conference|journal" | split: "|" %}
+  {% if page.title == "Home" %}
+    {% assign publication_groups = "preprints" | split: "|" %}
+  {% endif %}
 
-  </div>
+  {% for group in publication_groups %}
+    {% assign papers = site.data.publications[group] %}
+    {% if papers and papers != empty %}
+      <section class="mb-5">
+        <h2 class="h4 fw-bold border-bottom pb-2 mb-4">
+          {% case group %}
+            {% when "preprints" %}Preprints
+            {% when "conference" %}Conference papers
+            {% when "journal" %}Journal papers
+          {% endcase %}
+        </h2>
+        <ul class="list-unstyled mb-0">
+          {% for paper in papers %}
+            <li class="publication">
+              <h3 class="publication-title">{{ paper.name }}</h3>
+              <p class="publication-meta">{{ paper.author }}</p>
+              <p class="publication-meta">{{ paper.venue }}</p>
+              {% assign resource_keys = "url|slide|code|news" | split: "|" %}
+              {% assign resource_labels = "Paper|Slides|Code|News Coverage" | split: "|" %}
+              {% assign resource_separator = "" %}
+              {% capture resources %}
+                {% for key in resource_keys %}
+                  {% assign resource_url = paper[key] %}
+                  {% if resource_url and resource_url != empty %}
+                    {{ resource_separator }}<a href="{{ resource_url }}">{{ resource_labels[forloop.index0] }}</a>
+                    {% assign resource_separator = '<span aria-hidden="true"> · </span>' %}
+                  {% endif %}
+                {% endfor %}
+              {% endcapture %}
+              {% assign resources = resources | strip %}
+              {% if resources != empty %}
+                <p class="publication-resources">{{ resources }}</p>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+  {% endfor %}
+
+  {% if page.title == "Home" %}
+    {% for item in site.data.publications.featured %}
+      <p><a href="{{ item.url }}">{{ item.name }}</a></p>
+    {% endfor %}
+  {% endif %}
 </div>
